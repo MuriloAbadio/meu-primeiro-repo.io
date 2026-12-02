@@ -261,10 +261,9 @@ body {
 
 /* Caixa reservada para Banner */
 .caixa-banner {
-  border: 2px dashed var(--cor-primaria);
   background-color: var(--cor-card);
-  border-radius: 10px;
-  padding: 48px 20px;
+  border-radius: 22px;
+  padding: 40px px;
   text-align: center;
   color: var(--cor-texto-suave);
 }

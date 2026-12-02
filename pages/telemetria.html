@@ -4,8 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Telemetria | Viva Sua Profissão</title>
-  <meta name="description" content="Telemetria no automobilismo: página do projeto Viva Sua Profissão.">
+  <meta name="description" content="Simulador de telemetria: escolha um carro, o combustível e a condição da pista e veja o tempo de volta estimado em Interlagos.">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .controles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .campo { display: flex; flex-direction: column; gap: 6px; }
+    .campo label { font-weight: bold; font-size: 0.9rem; }
+    .campo select, .campo input[type="number"] {
+      padding: 10px; border: 1px solid var(--cor-borda); background-color: #09090b;
+      color: #ffffff; border-radius: 6px; font-size: 0.95rem;
+    }
+    .campo input[type="range"] { width: 100%; accent-color: var(--cor-primaria); }
+    .campo small { color: var(--cor-texto-suave); }
+    .resumo { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-top: 18px; }
+    .resumo .item { background: #09090b; border: 1px solid var(--cor-borda); border-radius: 8px; padding: 14px; }
+    .resumo .item span { display: block; color: var(--cor-texto-suave); font-size: 0.8rem; margin-bottom: 4px; }
+    .resumo .item strong { font-size: 1.25rem; }
+    .resumo .destaque strong { color: var(--cor-destaque); }
+    .rolagem { overflow-x: auto; margin-top: 14px; }
+    .tabela-dados { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .tabela-dados th, .tabela-dados td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--cor-borda); white-space: nowrap; }
+    .tabela-dados th { color: var(--cor-texto-suave); font-weight: 600; }
+    .tabela-dados tr.selecionado td { background: rgba(220, 38, 38, 0.18); font-weight: bold; }
+    .tabela-dados tbody tr[data-id] { cursor: pointer; }
+    .tabela-dados tbody tr[data-id]:hover td { background: rgba(255, 255, 255, 0.05); }
+    #grafico { width: 100%; height: 260px; display: block; margin-top: 14px; }
+    .aviso-sim { color: var(--cor-texto-suave); font-size: 0.85rem; margin-top: 14px; }
+    .alerta-sim { color: var(--cor-destaque); font-weight: bold; margin-top: 14px; }
+  </style>
 </head>
 <body>
 
@@ -27,7 +53,94 @@
   <main>
     <section class="cabecalho-pagina">
       <div class="container">
-        <h1>Telemetria</h1>
+        <h1>Telemetria — Tempos de Volta em Interlagos</h1>
+        <p>Escolha o carro, o combustível no tanque e a condição da pista para ver o tempo de volta estimado.</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <div class="card">
+          <span class="etiqueta">Simulador • Autódromo José Carlos Pace (4,309 km)</span>
+          <h2>Monte o seu cenário</h2>
+
+          <div class="controles">
+            <div class="campo">
+              <label for="carro">Carro</label>
+              <select id="carro"></select>
+              <small id="info-carro"></small>
+            </div>
+
+            <div class="campo">
+              <label for="litros">Combustível no tanque: <span id="litros-valor"></span></label>
+              <input type="range" id="litros" min="1" max="60" step="1" value="60">
+              <small id="info-tanque"></small>
+            </div>
+
+            <div class="campo">
+              <label for="condicao">Condição da pista</label>
+              <select id="condicao"></select>
+              <small id="info-condicao"></small>
+            </div>
+
+            <div class="campo">
+              <label for="voltas">Número de voltas</label>
+              <input type="number" id="voltas" min="1" max="30" value="5">
+              <small id="info-voltas"></small>
+            </div>
+          </div>
+
+          <div id="alerta" class="alerta-sim" hidden></div>
+          <div class="resumo" id="resumo"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-cinza">
+      <div class="container">
+        <div class="grid-duas-colunas">
+          <div class="card">
+            <h2>Voltas estimadas</h2>
+            <p>O carro fica mais leve a cada volta conforme gasta combustível.</p>
+            <div class="rolagem">
+              <table class="tabela-dados">
+                <thead>
+                  <tr><th>Volta</th><th>Combustível (início)</th><th>Peso do combustível</th><th>Tempo</th><th>Diferença</th></tr>
+                </thead>
+                <tbody id="tabela-voltas"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Evolução dos tempos</h2>
+            <p>Tempo de cada volta durante o stint.</p>
+            <canvas id="grafico" aria-label="Gráfico dos tempos de volta"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>Comparativo de carros em Interlagos</h2>
+        <p class="subtitulo" id="sub-ranking"></p>
+        <div class="card">
+          <div class="rolagem">
+            <table class="tabela-dados">
+              <thead>
+                <tr><th>#</th><th>Carro</th><th>Potência</th><th>Peso</th><th>Tanque</th><th>Tempo estimado</th><th>Diferença</th></tr>
+              </thead>
+              <tbody id="ranking"></tbody>
+            </table>
+          </div>
+          <p class="aviso-sim">Clique em uma linha para escolher aquele carro no simulador.</p>
+        </div>
+
+        <p class="aviso-sim">
+          Atenção: são estimativas educativas feitas por um modelo simples, não tempos oficiais nem medidos.
+          Potência, peso, tanque e consumo são valores aproximados e variam conforme a versão do carro, os pneus e o piloto.
+        </p>
       </div>
     </section>
   </main>
@@ -39,5 +152,7 @@
     </div>
   </footer>
 
+  <script src="../js/telemetria.js"></script>
+  <script src="../js/ebook-gate.js"></script>
 </body>
 </html>

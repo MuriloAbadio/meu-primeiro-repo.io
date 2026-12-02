@@ -1,12 +1,27 @@
-
+/* ebook-gate.js
+ * Pede o e-mail da pessoa para liberar o e-book + telemetria gratuitos.
+ *
+ * COMO USAR (no final do <body> de cada página, ex.: index.html):
+ *   <script src="js/ebook-gate.js"></script>        <- na raiz
+ *   <script src="../js/ebook-gate.js"></script>     <- dentro de pages/
+ *
+ * O script fica em js/ebook-gate.js e o PDF em ebook/ (na raiz do repositório).
+ *
+ * Qualquer botão/link com o atributo data-ebook abre o pop-up:
+ *   <a href="#" class="btn btn-primario" data-ebook>Baixar E-book Grátis</a>
+ *
+ * O formulário .form-simulado da página materiais.html também é aproveitado.
+ */
 (function () {
   "use strict";
 
   // ===== CONFIGURAÇÕES (mude aqui) =====
   var CONFIG = {
-
-    ebookUrl: "../ebook/guia-software-automobilismo.pdf",
+    // Caminho do PDF a partir da raiz do repositório (pasta ebook/).
+    nomePdf: "ebook/Engenharia de Software no Automobilismo - Edição Iniciante.pdf",
+    // Opcional: endereço para receber os e-mails (ex.: Formspree). Vazio = não envia.
     endpoint: "",
+    // Abre o pop-up sozinho na primeira visita?
     abrirSozinho: true,
     atrasoMs: 5000
   };
@@ -14,7 +29,7 @@
   var CHAVE_EMAIL = "vsp_email_ebook";
   var CHAVE_FECHADO = "vsp_popup_fechado";
   var scriptSrc = document.currentScript ? document.currentScript.src : location.href;
-  var urlEbook = new URL(CONFIG.ebookUrl, scriptSrc).href;
+  var urlEbook = new URL("../" + encodeURI(CONFIG.nomePdf), scriptSrc).href;
 
   function ler(chave, storage) {
     try { return (storage || localStorage).getItem(chave); } catch (e) { return null; }
@@ -122,6 +137,7 @@
   fundo.addEventListener("click", function (ev) { if (ev.target === fundo) fechar(); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fechar(); });
 
+  // Botões/links com data-ebook abrem o pop-up
   document.addEventListener("click", function (ev) {
     var alvo = ev.target.closest ? ev.target.closest("[data-ebook]") : null;
     if (alvo) {
@@ -130,6 +146,7 @@
     }
   });
 
+  // Aproveita o formulário da página materiais.html (.form-simulado)
   var formPagina = document.querySelector("form.form-simulado");
   if (formPagina) {
     formPagina.removeAttribute("onsubmit");
@@ -141,6 +158,7 @@
     });
   }
 
+  // Abre sozinho na primeira visita (se ainda não deixou e-mail nem fechou)
   if (CONFIG.abrirSozinho && !ler(CHAVE_EMAIL) && !ler(CHAVE_FECHADO, sessionStorage)) {
     setTimeout(abrir, CONFIG.atrasoMs);
   }
