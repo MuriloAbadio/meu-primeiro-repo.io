@@ -12,24 +12,71 @@
   var DENSIDADE_GASOLINA = 0.745;   // kg por litro
   var SEG_POR_KG = 0.0035;          // segundos perdidos por kg, numa volta de 100 s
 
-  // ===== CARROS (valores aproximados) =====
+  // ===== CARROS (55 modelos — todos superiores ao Porsche 718 Boxster S) =====
   // cv: potência | kg: peso | tanque: litros | consumo: L/100 km em ritmo de pista
   // base: volta estimada em Interlagos, pista seca ideal, tanque quase vazio (segundos)
   var CARROS = [
-    { id: "boxster",  nome: "Porsche 718 Boxster S",          cv: 350,  kg: 1460, tanque: 54,  consumo: 24, base: 118.0 },
-    { id: "carrera",  nome: "Porsche 911 Carrera S",          cv: 450,  kg: 1515, tanque: 64,  consumo: 25, base: 112.0 },
-    { id: "c8",       nome: "Chevrolet Corvette Stingray C8", cv: 495,  kg: 1530, tanque: 70,  consumo: 28, base: 110.0 },
-    { id: "huracan",  nome: "Lamborghini Huracán Evo",        cv: 640,  kg: 1422, tanque: 80,  consumo: 38, base: 107.5 },
-    { id: "r8",       nome: "Audi R8 V10 Performance",        cv: 620,  kg: 1670, tanque: 73,  consumo: 36, base: 106.8 },
-    { id: "gt4rs",    nome: "Porsche 718 Cayman GT4 RS",      cv: 500,  kg: 1415, tanque: 54,  consumo: 28, base: 106.5 },
-    { id: "turbos",   nome: "Porsche 911 Turbo S",            cv: 650,  kg: 1640, tanque: 68,  consumo: 33, base: 105.5 },
-    { id: "gt3",      nome: "Porsche 911 GT3",                cv: 510,  kg: 1435, tanque: 64,  consumo: 30, base: 104.8 },
-    { id: "812",      nome: "Ferrari 812 Superfast",          cv: 800,  kg: 1525, tanque: 92,  consumo: 45, base: 104.5 },
-    { id: "chiron",   nome: "Bugatti Chiron",                 cv: 1500, kg: 1995, tanque: 100, consumo: 55, base: 103.5 },
-    { id: "720s",     nome: "McLaren 720S",                   cv: 720,  kg: 1419, tanque: 72,  consumo: 36, base: 102.0 },
-    { id: "296",      nome: "Ferrari 296 GTB",                cv: 830,  kg: 1470, tanque: 58,  consumo: 30, base: 101.8 },
-    { id: "gt2rs",    nome: "Porsche 911 GT2 RS",             cv: 700,  kg: 1470, tanque: 64,  consumo: 32, base: 101.5 },
-    { id: "svj",      nome: "Lamborghini Aventador SVJ",      cv: 770,  kg: 1525, tanque: 90,  consumo: 48, base: 101.0 }
+    // 1. Referência inicial
+    { id: "boxster",       nome: "Porsche 718 Boxster S",              cv: 350,  kg: 1460, tanque: 54,  consumo: 24, base: 118.0 },
+
+    // 2–17. Esportivos e Superesportivos
+    { id: "carrera",       nome: "Porsche 911 Carrera S",              cv: 450,  kg: 1515, tanque: 64,  consumo: 25, base: 112.0 },
+    { id: "c8",            nome: "Chevrolet Corvette Stingray C8",     cv: 495,  kg: 1530, tanque: 70,  consumo: 28, base: 110.0 },
+    { id: "vantage",       nome: "Aston Martin Vantage F1 Edition",    cv: 535,  kg: 1570, tanque: 73,  consumo: 30, base: 109.2 },
+    { id: "gt_amg",        nome: "Mercedes-AMG GT S",                  cv: 522,  kg: 1645, tanque: 75,  consumo: 31, base: 108.8 },
+    { id: "lfa",           nome: "Lexus LFA",                          cv: 560,  kg: 1480, tanque: 73,  consumo: 34, base: 108.5 },
+    { id: "roma",          nome: "Ferrari Roma",                       cv: 620,  kg: 1570, tanque: 80,  consumo: 32, base: 108.2 },
+    { id: "f40",           nome: "Ferrari F40",                        cv: 478,  kg: 1254, tanque: 120, consumo: 38, base: 107.8 },
+    { id: "huracan",       nome: "Lamborghini Huracán Evo",            cv: 640,  kg: 1422, tanque: 80,  consumo: 38, base: 107.5 },
+    { id: "mc20",          nome: "Maserati MC20",                      cv: 630,  kg: 1500, tanque: 60,  consumo: 31, base: 107.2 },
+    { id: "artura",        nome: "McLaren Artura",                     cv: 680,  kg: 1498, tanque: 72,  consumo: 27, base: 107.0 },
+    { id: "r8",            nome: "Audi R8 V10 Performance",            cv: 620,  kg: 1670, tanque: 73,  consumo: 36, base: 106.8 },
+    { id: "gt4rs",         nome: "Porsche 718 Cayman GT4 RS",          cv: 500,  kg: 1415, tanque: 54,  consumo: 28, base: 106.5 },
+    { id: "gtr_nismo",     nome: "Nissan GT-R NISMO",                  cv: 600,  kg: 1725, tanque: 74,  consumo: 35, base: 106.2 },
+    { id: "carreragt",     nome: "Porsche Carrera GT",                 cv: 612,  kg: 1380, tanque: 92,  consumo: 37, base: 106.0 },
+    { id: "f8",            nome: "Ferrari F8 Tributo",                 cv: 720,  kg: 1435, tanque: 78,  consumo: 35, base: 105.8 },
+    { id: "turbos",        nome: "Porsche 911 Turbo S (992)",          cv: 650,  kg: 1640, tanque: 68,  consumo: 33, base: 105.5 },
+
+    // 18–36. Superesportivos de Alta Performance
+    { id: "gtr_pro",       nome: "Mercedes-AMG GT R Pro",              cv: 585,  kg: 1575, tanque: 75,  consumo: 34, base: 105.0 },
+    { id: "gt3",           nome: "Porsche 911 GT3 (992)",              cv: 510,  kg: 1435, tanque: 64,  consumo: 30, base: 104.8 },
+    { id: "812",           nome: "Ferrari 812 Superfast",              cv: 800,  kg: 1525, tanque: 92,  consumo: 45, base: 104.5 },
+    { id: "enzo",          nome: "Ferrari Enzo",                       cv: 660,  kg: 1365, tanque: 110, consumo: 42, base: 104.3 },
+    { id: "z06",           nome: "Chevrolet Corvette Z06 (C8)",        cv: 670,  kg: 1560, tanque: 70,  consumo: 36, base: 104.2 },
+    { id: "fordgt",        nome: "Ford GT (2ª Geração)",               cv: 660,  kg: 1385, tanque: 58,  consumo: 34, base: 104.0 },
+    { id: "488pista",      nome: "Ferrari 488 Pista",                  cv: 720,  kg: 1385, tanque: 78,  consumo: 36, base: 103.8 },
+    { id: "mclarenf1",     nome: "McLaren F1",                         cv: 627,  kg: 1138, tanque: 90,  consumo: 38, base: 103.6 },
+    { id: "chiron",        nome: "Bugatti Chiron",                     cv: 1500, kg: 1995, tanque: 100, consumo: 55, base: 103.5 },
+    { id: "viper_acr",     nome: "Dodge Viper ACR",                    cv: 654,  kg: 1530, tanque: 61,  consumo: 40, base: 103.2 },
+    { id: "sto",           nome: "Lamborghini Huracán STO",            cv: 640,  kg: 1339, tanque: 80,  consumo: 37, base: 102.8 },
+    { id: "720s",          nome: "McLaren 720S",                       cv: 720,  kg: 1419, tanque: 72,  consumo: 36, base: 102.0 },
+    { id: "296",           nome: "Ferrari 296 GTB",                    cv: 830,  kg: 1470, tanque: 58,  consumo: 30, base: 101.8 },
+    { id: "gt2rs",         nome: "Porsche 911 GT2 RS",                 cv: 700,  kg: 1470, tanque: 64,  consumo: 32, base: 101.5 },
+    { id: "765lt",         nome: "McLaren 765LT",                      cv: 765,  kg: 1339, tanque: 72,  consumo: 38, base: 101.2 },
+    { id: "svj",           nome: "Lamborghini Aventador SVJ",          cv: 770,  kg: 1525, tanque: 90,  consumo: 48, base: 101.0 },
+    { id: "revuelto",      nome: "Lamborghini Revuelto",               cv: 1015, kg: 1772, tanque: 80,  consumo: 42, base: 100.6 },
+    { id: "812comp",       nome: "Ferrari 812 Competizione",           cv: 830,  kg: 1487, tanque: 92,  consumo: 46, base: 100.4 },
+    { id: "sf90",          nome: "Ferrari SF90 Stradale",              cv: 1000, kg: 1570, tanque: 68,  consumo: 34, base: 100.2 },
+
+    // 37–55. Track-Focused & Hipercarros Extremos
+    { id: "blackseries",   nome: "Mercedes-AMG GT Black Series",       cv: 730,  kg: 1540, tanque: 75,  consumo: 39, base: 99.8 },
+    { id: "gt3rs",         nome: "Porsche 911 GT3 RS (992)",           cv: 525,  kg: 1450, tanque: 64,  consumo: 31, base: 99.5 },
+    { id: "laferrari",     nome: "Ferrari LaFerrari",                  cv: 963,  kg: 1585, tanque: 88,  consumo: 40, base: 99.2 },
+    { id: "p1",            nome: "McLaren P1",                         cv: 916,  kg: 1490, tanque: 72,  consumo: 38, base: 99.0 },
+    { id: "918spyder",     nome: "Porsche 918 Spyder",                 cv: 887,  kg: 1640, tanque: 70,  consumo: 33, base: 98.8 },
+    { id: "huayrabc",      nome: "Pagani Huayra BC",                   cv: 791,  kg: 1218, tanque: 85,  consumo: 42, base: 98.5 },
+    { id: "chiron_pur",    nome: "Bugatti Chiron Pur Sport",           cv: 1500, kg: 1945, tanque: 100, consumo: 56, base: 98.3 },
+    { id: "agera_rs",      nome: "Koenigsegg Agera RS",                cv: 1360, kg: 1395, tanque: 82,  consumo: 50, base: 98.0 },
+    { id: "nevera",        nome: "Rimac Nevera (Track Mode)",          cv: 1914, kg: 2150, tanque: 65,  consumo: 35, base: 97.7 },
+    { id: "senna",         nome: "McLaren Senna",                      cv: 800,  kg: 1198, tanque: 72,  consumo: 40, base: 97.4 },
+    { id: "regera",        nome: "Koenigsegg Regera",                  cv: 1500, kg: 1590, tanque: 82,  consumo: 46, base: 97.2 },
+    { id: "sf90xx",        nome: "Ferrari SF90 XX Stradale",           cv: 1030, kg: 1560, tanque: 68,  consumo: 36, base: 96.8 },
+    { id: "one1",          nome: "Koenigsegg One:1",                   cv: 1360, kg: 1360, tanque: 82,  consumo: 52, base: 96.5 },
+    { id: "fxxk",          nome: "Ferrari FXX-K Evo",                  cv: 1050, kg: 1255, tanque: 88,  consumo: 48, base: 95.8 },
+    { id: "jesko",         nome: "Koenigsegg Jesko Attack",            cv: 1600, kg: 1420, tanque: 72,  consumo: 54, base: 95.0 },
+    { id: "amg_one",       nome: "Mercedes-AMG ONE",                   cv: 1063, kg: 1695, tanque: 55,  consumo: 38, base: 94.2 },
+    { id: "valkyrie",      nome: "Aston Martin Valkyrie",              cv: 1155, kg: 1030, tanque: 65,  consumo: 44, base: 92.5 },
+    { id: "bolide",        nome: "Bugatti Bolide",                     cv: 1600, kg: 1450, tanque: 70,  consumo: 55, base: 91.5 }
   ];
 
   // ===== CONDIÇÕES DA PISTA =====
