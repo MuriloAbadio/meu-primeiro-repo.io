@@ -18,7 +18,7 @@
   // ===== CONFIGURAÇÕES (mude aqui) =====
   var CONFIG = {
     // Caminho do PDF a partir da raiz do repositório (pasta ebook/).
-    nomePdf: "ebook/Engenharia de Software no Automobilismo - Edição Iniciante.pdf",
+    nomePdf: "ebook/engenhariadesoftwarenoautomobilismo-ediçãoiniciante.pdf",
     // Opcional: endereço para receber os e-mails (ex.: Formspree). Vazio = não envia.
     endpoint: "",
     // Abre o pop-up sozinho na primeira visita?
@@ -146,15 +146,39 @@
     }
   });
 
-  // Aproveita o formulário da página materiais.html (.form-simulado)
+  // Baixa o PDF na hora (sem passar pelo pop-up)
+  function baixarAgora() {
+    var a = document.createElement("a");
+    a.href = urlEbook;
+    a.download = "";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  // Formulário da página materiais.html (.form-simulado): valida e baixa o PDF direto
   var formPagina = document.querySelector("form.form-simulado");
   if (formPagina) {
     formPagina.removeAttribute("onsubmit");
+    var msg = document.createElement("p");
+    msg.setAttribute("aria-live", "polite");
+    msg.style.cssText = "margin:12px 0 0;font-weight:600";
+    formPagina.appendChild(msg);
+
     formPagina.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var email = formPagina.elements.email ? formPagina.elements.email.value.trim() : "";
-      if (emailValido(email)) liberar(email);
-      else abrir();
+      if (!emailValido(email)) {
+        msg.style.color = "#ef4444";
+        msg.textContent = "Digite um e-mail válido.";
+        return;
+      }
+      gravar(CHAVE_EMAIL, email);
+      enviar(email);
+      baixarAgora();
+      msg.style.color = "#22c55e";
+      msg.innerHTML = 'Download iniciado! 🏁 Se não começar, <a href="' + urlEbook + '" download>clique aqui</a>.';
     });
   }
 
