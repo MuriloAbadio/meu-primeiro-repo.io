@@ -1,3 +1,7 @@
+/* =========================================================
+   TEMPLATE BASE — PROJETO VIVA SUA PROFISSÃO
+   Tema: Motorsport Engineer (Preto & Vermelho)
+   ========================================================= */
 
 :root {
   --cor-primaria: #dc2626;        /* Vermelho principal */
@@ -264,8 +268,12 @@ body {
   color: var(--cor-texto-suave);
 }
 
+.caixa-estudo {
+  margin-bottom: 20px;
+}
+
 .caixa-banner img {
-  max-width: 85%;
+  max-width: 100%;
   height: auto;
   border-radius: 8px;
 }

@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
+h1 { text-align: center; }
+.voltar { display: inline-block; margin-bottom: 20px; }
+.botao-pdf { display: block; width: fit-content; margin: 24px auto; padding: 12px 24px; background: #dc2626; color: #fff; font-weight: bold; text-decoration: none; border-radius: 8px; }
+.botao-pdf:hover { background: #991b1b; }
