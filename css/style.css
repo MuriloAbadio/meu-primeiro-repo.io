@@ -315,3 +315,28 @@ body {
   font-size: 0.85rem;
   color: #71717a;
 }
+
+/* Formulário de download do e-book (página Materiais) */
+.form-ebook {
+  max-width: 420px;
+  margin: 20px auto 0;
+  text-align: left;
+}
+
+.form-ebook .btn {
+  width: 100%;
+}
+
+.form-ebook .erro-ebook {
+  color: var(--cor-destaque);
+  font-size: 0.9rem;
+  min-height: 1.2em;
+  margin: 0;
+}
+
+.form-ebook .ok-ebook {
+  color: #22c55e;
+  font-weight: bold;
+  text-align: center;
+  margin: 4px 0 0;
+}

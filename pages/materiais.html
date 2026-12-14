@@ -48,25 +48,42 @@
 
     <section class="secao secao-cinza">
       <div class="container">
-        <div class="grid-duas-colunas">
-          <div class="card">
-            <span class="etiqueta">Proposta de E-book Curto</span>
-            <h2>Guia Rápido: Primeiros Passos como Engenheiro de Software para Automobilismo</h2>
-            <p>Resumo dos capítulos do e-book elaborado pelo grupo:</p>
-            <ul class="lista-simples">
-              <li><strong>Capítulo 1:</strong> Como o software funciona nas pistas e nas equipes</li>
-              <li><strong>Capítulo 2:</strong> Erros comuns de quem quer entrar no automobilismo</li>
-              <li><strong>Capítulo 3:</strong> Checklist de estudos, simuladores e ferramentas de dados</li>
-            </ul>
-          </div>
+        <div class="card">
+          <span class="etiqueta">Por que essa carreira importa</span>
+          <h2>A importância do Engenheiro de Software no Automobilismo</h2>
+          <p>
+            Hoje, um carro de alto desempenho é tão software quanto mecânica. Motor, freios, suspensão,
+            aerodinâmica e controle de tração são comandados por computadores que leem sensores e tomam decisões
+            em milissegundos. É o software que define como a potência chega às rodas, como o carro se comporta
+            em cada curva e quanta segurança o piloto tem em cada volta.
+          </p>
+          <p>
+            No desenvolvimento, o software vai além do carro pronto: simuladores permitem testar milhares de
+            ajustes antes de a peça existir, a telemetria transforma dados de pista em decisões de estratégia e
+            os modos de condução mudam a personalidade do carro com poucas linhas de código. Por isso, o
+            engenheiro de software se tornou peça-chave de qualquer equipe que busca desempenho e confiabilidade.
+          </p>
 
-          <div class="card">
-            <span class="etiqueta">E-book Gratuito</span>
-            <h2>Baixe o E-book de Software para Automobilismo</h2>
-            <p>Guia introdutório em PDF, gratuito e sem cadastro. É só clicar no botão abaixo:</p>
-            <a class="btn btn-primario" href="../ebook/engenhariadesoftwarenoautomobilismo-edi%C3%A7%C3%A3oiniciante.pdf" download>Baixar E-book (PDF)</a>
+          <div class="caixa-banner caixa-estudo">
+            <img src="../img/GT3R.webp" alt="Ford GT preparado pela Mansory" loading="lazy">
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="secao secao-destaque" id="baixar-ebook">
+      <div class="container">
+        <span class="etiqueta">E-book Gratuito</span>
+        <h2>Baixe o E-book de Software para Automobilismo</h2>
+        <p>Guia introdutório em PDF, gratuito. Digite seu nome para liberar o download:</p>
+
+        <form class="form-simulado form-ebook" id="form-ebook" novalidate>
+          <label for="nome-ebook">Seu nome</label>
+          <input type="text" id="nome-ebook" name="nome" placeholder="Digite seu nome" autocomplete="name" minlength="2" required>
+          <p class="erro-ebook" id="erro-ebook" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primario">Baixar E-book (PDF)</button>
+          <p class="ok-ebook" id="ok-ebook" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -77,6 +94,41 @@
       <p class="creditos">Desenvolvido pelo Grupo: Murilo Henrique, Paulo Henrique, Juliano</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var PDF = "../ebook/engenhariadesoftwarenoautomobilismo-edi%C3%A7%C3%A3oiniciante.pdf";
+      var form = document.getElementById("form-ebook");
+      var campo = document.getElementById("nome-ebook");
+      var erro = document.getElementById("erro-ebook");
+      var ok = document.getElementById("ok-ebook");
+
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var nome = campo.value.trim();
+        ok.textContent = "";
+
+        if (nome.length < 2) {
+          erro.textContent = "Digite seu nome para baixar o e-book.";
+          campo.focus();
+          return;
+        }
+        erro.textContent = "";
+
+        var a = document.createElement("a");
+        a.href = PDF;
+        a.download = "";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        ok.textContent = "Obrigado, " + nome + "! Download iniciado. \uD83C\uDFC1";
+      });
+
+      campo.addEventListener("input", function () { erro.textContent = ""; });
+    })();
+  </script>
 
 </body>
 </html>
