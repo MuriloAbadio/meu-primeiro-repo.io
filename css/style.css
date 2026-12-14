@@ -340,3 +340,27 @@ body {
   text-align: center;
   margin: 4px 0 0;
 }
+
+/* Galeria de fotos de carros (página Materiais) — alinhada à esquerda, com espaço para mais fotos ao lado */
+.galeria-carros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.galeria-carros .foto-carro {
+  flex: 0 1 340px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.galeria-carros .foto-carro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+}
