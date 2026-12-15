@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materiais e E-book | Viva Sua Profissão</title>
+  <meta name="description" content="Banner de divulgação, proposta de e-book e esboço de landing page sobre a carreira de Engenheiro de Software para Automobilismo.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a href="../index.html" class="logo">Viva Sua <span>Profissão</span></a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="habilidades.html">Habilidades &amp; Mercado</a></li>
+          <li><a href="telemetria.html">Telemetria</a></li>
+          <li><a href="materiais.html" class="ativo">Materiais &amp; E-book</a></li>
+          <li><a href="sobre.html">Sobre o Projeto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cabecalho-pagina">
+      <div class="container">
+        <h1>Conteúdo Multimídia, Banner &amp; E-book</h1>
+        <p>Materiais de divulgação e guia introdutório sobre a carreira de Engenheiro de Software para Automobilismo.</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>Banner de Divulgação — Software para Automobilismo</h2>
+
+        <div class="caixa-banner">
+
+          <img src="../img/Nbanner.webp" alt="Capa do E-book">
+          
+
+
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-cinza">
+      <div class="container">
+        <div class="card">
+          <span class="etiqueta">Por que essa carreira importa</span>
+          <h2>A importância do Engenheiro de Software no Automobilismo</h2>
+          <p>
+            Hoje, um carro de alto desempenho é tão software quanto mecânica. Motor, freios, suspensão,
+            aerodinâmica e controle de tração são comandados por computadores que leem sensores e tomam decisões
+            em milissegundos. É o software que define como a potência chega às rodas, como o carro se comporta
+            em cada curva e quanta segurança o piloto tem em cada volta.
+          </p>
+          <p>
+            No desenvolvimento, o software vai além do carro pronto: simuladores permitem testar milhares de
+            ajustes antes de a peça existir, a telemetria transforma dados de pista em decisões de estratégia e
+            os modos de condução mudam a personalidade do carro com poucas linhas de código. Por isso, o
+            engenheiro de software se tornou peça-chave de qualquer equipe que busca desempenho e confiabilidade.
+          </p>
+
+          <div class="galeria-carros">
+            <figure class="foto-carro">
+              <img src="../img/trindade.webp" alt="GT3 R" loading="lazy">
+            </figure>
+
+            <!-- ESPAÇO PARA A SEGUNDA FOTO: tire os comentários e troque o nome do arquivo
+            <figure class="foto-carro">
+              <img src="../img/NOME-DA-IMAGEM.webp" alt="Descrição do carro" loading="lazy">
+            </figure>
+            -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-destaque" id="baixar-ebook">
+      <div class="container">
+        <span class="etiqueta">E-book Gratuito</span>
+        <h2>Baixe o E-book de Software para Automobilismo</h2>
+        <p>Guia introdutório em PDF, gratuito. Digite seu nome para liberar o download:</p>
+
+        <form class="form-simulado form-ebook" id="form-ebook" novalidate>
+          <label for="nome-ebook">Seu nome</label>
+          <input type="text" id="nome-ebook" name="nome" placeholder="Digite seu nome" autocomplete="name" minlength="2" required>
+          <p class="erro-ebook" id="erro-ebook" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primario">Baixar E-book (PDF)</button>
+          <p class="ok-ebook" id="ok-ebook" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Projeto <strong>Viva Sua Profissão</strong> — Curso Técnico em Desenvolvimento de Sistemas (Proz Educação)</p>
+      <p class="creditos">Desenvolvido pelo Grupo: Murilo Henrique, Paulo Henrique, Juliano</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var PDF = "../ebook/engenhariadesoftwarenoautomobilismo-edi%C3%A7%C3%A3oiniciante.pdf";
+      var form = document.getElementById("form-ebook");
+      var campo = document.getElementById("nome-ebook");
+      var erro = document.getElementById("erro-ebook");
+      var ok = document.getElementById("ok-ebook");
+
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var nome = campo.value.trim();
+        ok.textContent = "";
+
+        if (nome.length < 2) {
+          erro.textContent = "Digite seu nome para baixar o e-book.";
+          campo.focus();
+          return;
+        }
+        erro.textContent = "";
+
+        var a = document.createElement("a");
+        a.href = PDF;
+        a.download = "";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        ok.textContent = "Obrigado, " + nome + "! Download iniciado. \uD83C\uDFC1";
+      });
+
+      campo.addEventListener("input", function () { erro.textContent = ""; });
+    })();
+  </script>
+
+</body>
+</html>
